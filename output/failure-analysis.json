@@ -1,0 +1,20 @@
+{
+  "totalFailures" : 2,
+  "analysis" : [ {
+    "testName" : "com.aiqa.ecommerce.tests.LoginTest.setUp",
+    "exceptionType" : "org.openqa.selenium.SessionNotCreatedException",
+    "failureSummary" : "Failed to initialize Chrome browser session during test setup due to a version mismatch between ChromeDriver and Google Chrome.",
+    "evidence" : "Confirmed evidence: Stack trace at com.aiqa.ecommerce.base.BaseTest.setUp(BaseTest.java:54) contains message 'session not created: This version of ChromeDriver only supports Chrome version 156 Current browser version is 159.0.8154.113 with binary path CHROME_BINARY_PATH'. Host: 'LOCAL-WINDOWS-MACHINE', Selenium version: '4.51.0'.",
+    "rootCause" : "The installed ChromeDriver executable is intended for Chrome version 156, whereas the Chrome browser installed on the host machine was updated to version 159.0.8154.113.",
+    "recommendedSolution" : "Download and update ChromeDriver to match version 159.0.8154.113, or remove hardcoded ChromeDriver paths to allow Selenium Manager to automatically download the matching driver binary.",
+    "preventionSteps" : [ "Use Selenium Manager (default in Selenium 4.6.0+) or WebDriverManager to dynamically fetch driver binaries matching the installed browser version.", "Control automatic Chrome browser updates on test execution environments to prevent unexpected version drift.", "Implement CI/CD pipeline checks that verify driver and browser compatibility prior to suite execution." ]
+  }, {
+    "testName" : "com.aiqa.ecommerce.tests.CartTest.setUp",
+    "exceptionType" : "org.openqa.selenium.SessionNotCreatedException",
+    "failureSummary" : "Failed to initialize Chrome browser session during test setup due to a version mismatch between ChromeDriver and Google Chrome.",
+    "evidence" : "Confirmed evidence: Stack trace at com.aiqa.ecommerce.base.BaseTest.setUp(BaseTest.java:54) contains message 'session not created: This version of ChromeDriver only supports Chrome version 156 Current browser version is 159.0.8154.113 with binary path CHROME_BINARY_PATH'. Host: 'LOCAL-WINDOWS-MACHINE', Selenium version: '4.51.0'.",
+    "rootCause" : "The installed ChromeDriver executable is intended for Chrome version 156, whereas the Chrome browser installed on the host machine was updated to version 159.0.8154.113.",
+    "recommendedSolution" : "Download and update ChromeDriver to match version 159.0.8154.113, or remove hardcoded ChromeDriver paths to allow Selenium Manager to automatically download the matching driver binary.",
+    "preventionSteps" : [ "Use Selenium Manager (default in Selenium 4.6.0+) or WebDriverManager to dynamically fetch driver binaries matching the installed browser version.", "Control automatic Chrome browser updates on test execution environments to prevent unexpected version drift.", "Implement CI/CD pipeline checks that verify driver and browser compatibility prior to suite execution." ]
+  } ]
+}

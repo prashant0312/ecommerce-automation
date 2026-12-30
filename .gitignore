@@ -1,7 +1,10 @@
 ﻿# Maven build output and generated reports
 target/
 test-output/
+
+# Screenshots
 screenshots/
+target/screenshots/
 
 # IDE files
 .vscode/

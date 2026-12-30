@@ -1,0 +1,36 @@
+[ {
+  "id" : "TC-001",
+  "title" : "Verify successful login with valid registered credentials",
+  "priority" : "P1",
+  "preconditions" : "User account is registered and active. Test Data: Username='john_doe', Password='SecurePassword123!'.",
+  "steps" : [ "Navigate to the login page.", "Enter 'john_doe' in the username input field.", "Enter 'SecurePassword123!' in the password input field.", "Click the Login button." ],
+  "expectedResult" : "The user is successfully authenticated and gains access to their account. (Note: Specific post-login landing page requires requirement clarification needed.)"
+}, {
+  "id" : "TC-002",
+  "title" : "Verify login attempt fails with an incorrect password",
+  "priority" : "P1",
+  "preconditions" : "User account is registered with Username='john_doe'. Test Data: Password='IncorrectPassword!'.",
+  "steps" : [ "Navigate to the login page.", "Enter 'john_doe' in the username input field.", "Enter 'IncorrectPassword!' in the password input field.", "Click the Login button." ],
+  "expectedResult" : "Login fails and access to the account is denied. (Note: Specific error message text and UI behavior require requirement clarification needed.)"
+}, {
+  "id" : "TC-003",
+  "title" : "Verify login behavior when submitting empty username and password fields",
+  "priority" : "P2",
+  "preconditions" : "User is navigated to the login page.",
+  "steps" : [ "Leave the username input field empty.", "Leave the password input field empty.", "Click the Login button." ],
+  "expectedResult" : "The system prevents submission or denies access. (Note: Inline field validation rules and messages require requirement clarification needed.)"
+}, {
+  "id" : "TC-004",
+  "title" : "Verify credential case sensitivity during login attempt",
+  "priority" : "P2",
+  "preconditions" : "User account is registered with Username='JohnDoe' and Password='Password123'. Test Data submitted: Username='johndoe', Password='password123'.",
+  "steps" : [ "Navigate to the login page.", "Enter 'johndoe' (lowercase) in the username field.", "Enter 'password123' (lowercase) in the password field.", "Click the Login button." ],
+  "expectedResult" : "System processes credentials based on casing policies. (Note: System case sensitivity rules for username and password require requirement clarification needed.)"
+}, {
+  "id" : "TC-005",
+  "title" : "Verify login behavior with leading and trailing whitespace in credentials",
+  "priority" : "P3",
+  "preconditions" : "User account is registered with Username='user1' and Password='pass1'. Test Data: Username=' user1 ', Password=' pass1 '.",
+  "steps" : [ "Navigate to the login page.", "Enter ' user1 ' (with leading and trailing spaces) in the username field.", "Enter ' pass1 ' (with leading and trailing spaces) in the password field.", "Click the Login button." ],
+  "expectedResult" : "System handles whitespace according to input rules. (Note: String trimming policy or validation error requirement requires requirement clarification needed.)"
+} ]
