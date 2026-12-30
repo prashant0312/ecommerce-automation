@@ -1,87 +1,289 @@
-# AI-Powered E-Commerce Test Automation Framework
+# AI-Powered QA Automation Portfolio
 
-A Java-based Selenium WebDriver automation framework for testing the [DemoBlaze](https://www.demoblaze.com/) e-commerce application. Built with **Java 21, Selenium WebDriver, TestNG, Maven, and the Page Object Model (POM)**, the framework includes HTML reporting, automatic failure screenshots, and a working GitHub Actions CI/CD pipeline.
+A Java-based QA Automation portfolio demonstrating Selenium WebDriver automation, AI-powered test case generation, and AI-driven test failure analysis.
 
-## Project Overview
+Built using **Java 21, Selenium WebDriver, TestNG, Maven, Google Gemini AI, and GitHub Actions**.
 
-This project demonstrates practical QA Automation Engineer / SDET skills through reusable automation components, maintainable test architecture, automated browser execution, test reporting, and continuous integration.
+This repository contains three practical automation projects designed to demonstrate real-world QA Automation Engineer / SDET skills.
 
-**Application Under Test:** [DemoBlaze](https://www.demoblaze.com/)
+## Projects Overview
 
-**Repository:** [ecommerce-automation](https://github.com/prashant0312/ecommerce-automation)
+| Project | Description | Status |
+|---|---|---|
+| Project 1: E-Commerce Automation Framework | Selenium Java UI automation using POM, TestNG, and ExtentReports | Completed |
+| Project 2: AI Test Case Generator | Generates structured test cases from user stories using Gemini AI | Completed |
+| Project 3: AI Test Failure Analyzer | Analyzes TestNG failures and generates AI-powered debugging recommendations | Completed |
 
-## Key Features
-
-- **UI Automation:** Automates browser-based workflows using Selenium WebDriver.
-- **Page Object Model (POM):** Separates page interactions and locators from test logic.
-- **TestNG:** Provides test organization, annotations, and assertions.
-- **Maven:** Manages dependencies, compilation, and test execution.
-- **ExtentReports:** Generates HTML execution reports.
-- **Automatic Screenshots:** Captures screenshots when tests fail.
-- **Headless Browser Execution:** Supports automated browser testing in CI environments.
-- **Git and GitHub:** Maintains source control and project history.
-- **GitHub Actions CI/CD:** Automatically runs Maven tests on pushes and pull requests targeting `main` or `master`.
-- **Secure Test Configuration:** Reads DemoBlaze test credentials from environment variables and GitHub Actions secrets.
-- **AI-Assisted Testing Roadmap:** Future scope for AI-generated test scripts and failure analysis.
+---
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Java 21 | Programming language |
-| Selenium WebDriver | Browser automation |
+| Selenium WebDriver 4.55.0 | Browser automation |
 | TestNG | Test execution and assertions |
 | Maven | Build and dependency management |
-| Page Object Model | Maintainable framework design |
+| Page Object Model | Maintainable automation architecture |
 | ExtentReports | HTML test reporting |
-| Google Chrome | Browser testing |
+| Jackson | JSON serialization and deserialization |
+| Google Gemini AI | AI-powered test generation and failure analysis |
+| Google GenAI SDK | Gemini API integration |
 | Git and GitHub | Version control |
-| GitHub Actions | Continuous integration and automated testing |
+| GitHub Actions | CI/CD automation |
 
-## Project Structure
+---
+
+# Project 1: E-Commerce Automation Framework
+
+## Overview
+
+A Selenium Java automation framework for testing the [DemoBlaze](https://www.demoblaze.com/) e-commerce application.
+
+The framework follows the Page Object Model (POM) design pattern and uses TestNG for test execution.
+
+### Key Features
+
+- Selenium WebDriver browser automation.
+- Page Object Model architecture.
+- TestNG test execution and assertions.
+- Maven dependency and build management.
+- ExtentReports HTML reporting.
+- Automatic failure screenshot capture.
+- Headless browser execution for CI.
+- Selenium Manager for browser driver management.
+- Environment-based test credentials.
+- GitHub Actions CI/CD integration.
+
+### Test Scenarios
+
+| Test Class | Purpose |
+|---|---|
+| LoginTest.java | Valid and invalid login scenarios |
+| CartTest.java | Shopping cart functionality |
+
+### Framework Execution
+
+```powershell
+mvn clean test
+```
+
+### Reports
+
+| Output | Location |
+|---|---|
+| ExtentReports | `target/ExtentReports/ExtentReport.html` |
+| Surefire reports | `target/surefire-reports/` |
+| Failure screenshots | `target/screenshots/` |
+
+Screenshots are captured when a test fails.
+
+### Verified Results
+
+Latest successful local execution:
+
+| Metric | Result |
+|---|---:|
+| Tests executed | 4 |
+| Passed | 4 |
+| Failed | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+
+---
+
+# Project 2: AI Test Case Generator
+
+## Overview
+
+An AI-powered test case generation application that converts user stories into structured test cases using Google Gemini AI.
+
+The application accepts a user story, sends it to the Gemini API, processes the response, and generates structured JSON test cases.
+
+### Key Features
+
+- User story-based test case generation.
+- Google Gemini AI integration.
+- Generates five test cases per request.
+- Structured test case model using Java.
+- JSON response processing using Jackson.
+- Automatic output directory creation.
+- Saves generated test cases as JSON.
+
+### Generated Test Case Structure
+
+Each generated test case contains:
+
+| Field | Description |
+|---|---|
+| ID | Unique test case identifier |
+| Title | Test scenario description |
+| Priority | Test execution priority |
+| Preconditions | Conditions required before execution |
+| Steps | Detailed test execution steps |
+| Expected Result | Expected application behavior |
+
+### Execution
+
+Configure the Gemini API key as an environment variable.
+
+```powershell
+$env:GEMINI_API_KEY = "your_gemini_api_key"
+```
+
+Run the application:
+
+```powershell
+mvn exec:java "-Dexec.mainClass=com.aiqa.ecommerce.ai.TestCaseGeneratorApp" "-Dexec.classpathScope=runtime"
+```
+
+### Generated Output
+
+```text
+output/
+└── generated-test-cases.json
+```
+
+The generated JSON contains five AI-generated test cases.
+
+---
+
+# Project 3: AI Test Failure Analyzer
+
+## Overview
+
+An AI-powered failure analysis application that reads TestNG execution reports, identifies failed tests, and uses Google Gemini AI to generate debugging insights and recommended solutions.
+
+The application extracts failure information from Maven Surefire XML reports and sends the relevant information to Gemini for analysis.
+
+### Key Features
+
+- Reads TestNG XML execution reports.
+- Parses failed test cases using Java DOM.
+- Extracts exception types and failure messages.
+- Identifies potential root causes.
+- Generates AI-powered debugging recommendations.
+- Provides preventive actions.
+- Produces structured JSON analysis reports.
+- Uses secure XML parsing configurations.
+
+### Failure Analysis Workflow
+
+1. Execute Selenium automation tests.
+2. Generate TestNG/Surefire XML reports.
+3. Parse failed test cases.
+4. Extract exception details and stack traces.
+5. Send failure information to Gemini AI.
+6. Generate root cause analysis and recommended solutions.
+7. Save the analysis as JSON.
+
+### Execution
+
+First, execute the test suite:
+
+```powershell
+mvn clean test
+```
+
+Then run the analyzer in a separate Java process:
+
+```powershell
+mvn exec:exec "-Dexec.executable=java" "-Dexec.args=-classpath %classpath com.aiqa.ecommerce.analyzer.FailureAnalyzerApp"
+```
+
+### Input
+
+```text
+target/surefire-reports/TEST-TestSuite.xml
+```
+
+### Generated Output
+
+```text
+output/
+└── failure-analysis.json
+```
+
+### Example Analysis
+
+The analyzer was tested using a ChromeDriver and Chrome version mismatch.
+
+It successfully identified:
+
+- Exception: `SessionNotCreatedException`
+- Failure location: `BaseTest.setUp()`
+- Root cause: Browser and ChromeDriver version incompatibility.
+- Recommended solution: Use Selenium Manager or compatible browser driver versions.
+- Prevention: Implement browser and driver compatibility checks.
+
+---
+
+# Repository Structure
 
 ```text
 ecommerce-automation/
+│
 ├── .github/
 │   └── workflows/
 │       └── maven-tests.yml
+│
 ├── src/
+│   ├── main/
+│   │   └── java/com/aiqa/ecommerce/
+│   │       ├── ai/
+│   │       │   ├── GeminiTestCaseGenerator.java
+│   │       │   ├── TestCase.java
+│   │       │   └── TestCaseGeneratorApp.java
+│   │       │
+│   │       └── analyzer/
+│   │           ├── FailureAnalyzerApp.java
+│   │           ├── FailureReport.java
+│   │           ├── FailureReportParser.java
+│   │           └── TestFailureAnalyzer.java
+│   │
 │   └── test/
-│       └── java/
-│           └── com/aiqa/ecommerce/
-│               ├── base/
-│               │   └── BaseTest.java
-│               ├── pages/
-│               │   ├── CartPage.java
-│               │   ├── HomePage.java
-│               │   └── LoginPage.java
-│               ├── reports/
-│               │   ├── ExtentReportManager.java
-│               │   └── ExtentTestListener.java
-│               ├── tests/
-│               │   ├── CartTest.java
-│               │   └── LoginTest.java
-│               └── utils/
-│                   └── ScreenshotUtil.java
+│       └── java/com/aiqa/ecommerce/
+│           ├── base/
+│           │   └── BaseTest.java
+│           ├── pages/
+│           │   ├── CartPage.java
+│           │   ├── HomePage.java
+│           │   └── LoginPage.java
+│           ├── reports/
+│           │   ├── ExtentReportManager.java
+│           │   └── ExtentTestListener.java
+│           ├── tests/
+│           │   ├── CartTest.java
+│           │   └── LoginTest.java
+│           └── utils/
+│               └── ScreenshotUtil.java
+│
+├── output/
+│   ├── generated-test-cases.json
+│   └── failure-analysis.json
+│
 ├── .gitignore
 ├── pom.xml
 ├── testng.xml
 └── README.md
 ```
 
+---
+
 ## Prerequisites
 
-Install the following tools:
+Install the following:
 
 - JDK 21
 - Apache Maven 3.9+
 - Git
 - Google Chrome
+- Google Gemini API key
 - Visual Studio Code or another Java-compatible IDE
 
-Verify the installations:
+Verify your installations:
 
-```bash
+```powershell
 java -version
 mvn -version
 git --version
@@ -91,146 +293,116 @@ git --version
 
 ### 1. Clone the repository
 
-```bash
+```powershell
 git clone https://github.com/prashant0312/ecommerce-automation.git
 cd ecommerce-automation
 ```
 
-### 2. Configure test credentials
+### 2. Configure environment variables
 
-The valid-login test reads credentials from environment variables.
-
-Configure a registered DemoBlaze test account using these variable names:
-
-- `DEMOBLAZE_USERNAME`
-- `DEMOBLAZE_PASSWORD`
-
-In Windows PowerShell, set them for the current terminal session:
+For Selenium login tests:
 
 ```powershell
 $env:DEMOBLAZE_USERNAME = "your_demoblaze_username"
 $env:DEMOBLAZE_PASSWORD = "your_demoblaze_password"
 ```
 
-Replace the placeholders with your test-account credentials. Never commit actual credentials to source control.
+For Gemini AI applications:
 
-For GitHub Actions, configure the corresponding repository secrets under **Settings → Secrets and variables → Actions**.
+```powershell
+$env:GEMINI_API_KEY = "your_gemini_api_key"
+```
 
-### 3. Run the tests
+Use your own registered DemoBlaze test account and valid Gemini API key.
 
-Execute the test suite using Maven:
+Never commit actual credentials or API keys to source control.
 
-```bash
+### 3. Run Project 1
+
+```powershell
 mvn clean test
 ```
 
-To run the same command used by CI:
+### 4. Run Project 2
 
-```bash
-mvn --batch-mode clean test
+```powershell
+mvn exec:java "-Dexec.mainClass=com.aiqa.ecommerce.ai.TestCaseGeneratorApp" "-Dexec.classpathScope=runtime"
 ```
 
-### 4. View test reports
+### 5. Run Project 3
 
-After execution, review the generated output:
+Execute the test suite first, then run:
 
-| Output | Location |
-|---|---|
-| ExtentReports HTML report | `target/ExtentReports/ExtentReport.html` |
-| Maven Surefire reports | `target/surefire-reports/` |
-| Failure screenshots | `target/screenshots/` |
+```powershell
+mvn exec:exec "-Dexec.executable=java" "-Dexec.args=-classpath %classpath com.aiqa.ecommerce.analyzer.FailureAnalyzerApp"
+```
 
-Open the generated ExtentReports HTML file in a browser to inspect the test execution report. Actual output depends on the framework configuration and whether tests fail.
-
-## Test Scenarios
-
-The current TestNG suite contains login and cart-related tests.
-
-| Test class | Purpose |
-|---|---|
-| `LoginTest.java` | Tests valid-login and invalid-login behavior |
-| `CartTest.java` | Tests cart-related functionality |
-
-The framework uses assertions to verify expected application behavior. Refer to the test classes for the detailed steps, locators, and validation logic.
-
-## Latest Verified Test Results
-
-The GitHub Actions workflow completed successfully with the following Maven Surefire results:
-
-| Metric | Result |
-|---|---:|
-| Tests executed | 4 |
-| Failures | 0 |
-| Errors | 0 |
-| Skipped | 0 |
-| Test execution time | 13.53 seconds |
-
-**Result: All four tests passed in the verified CI run.**
-
-## Framework Architecture
-
-The framework follows a layered architecture:
-
-1. **Base Layer:** Manages WebDriver initialization, browser configuration, and teardown.
-2. **Page Layer:** Encapsulates page locators and interactions through page objects.
-3. **Test Layer:** Contains test scenarios, test data, and assertions.
-4. **Utility Layer:** Provides reusable helper functionality, including screenshot capture.
-5. **Reporting Layer:** Configures ExtentReports and test listeners.
-6. **Build and CI Layer:** Uses Maven, TestNG, and GitHub Actions to execute tests.
-
-This separation supports maintainability, reusability, and easier debugging.
+---
 
 ## GitHub Actions CI/CD
 
-The workflow is defined in `.github/workflows/maven-tests.yml`.
+The project includes a GitHub Actions workflow:
 
-It is configured to run on:
+`.github/workflows/maven-tests.yml`
 
-- Pushes to `main` and `master`
-- Pull requests targeting `main` and `master`
-- Manual execution through GitHub Actions
+The workflow supports:
 
-The workflow:
+- Push events to `main` and `master`.
+- Pull requests targeting `main` and `master`.
+- Manual execution through GitHub Actions.
+
+### CI Pipeline
 
 1. Checks out the repository.
 2. Sets up Java 21.
-3. Verifies that required DemoBlaze secrets are populated.
-4. Runs `mvn --batch-mode clean test`.
-5. Uploads test reports and screenshots as workflow artifacts when available.
+3. Configures Maven caching.
+4. Executes the Maven test suite.
+5. Uploads test reports and screenshots as workflow artifacts.
 
-Test credentials are supplied through GitHub Actions secrets rather than hard-coded in the repository.
+Test credentials are managed through GitHub Actions repository secrets.
 
-[View GitHub Actions runs](https://github.com/prashant0312/ecommerce-automation/actions)
+[View GitHub Actions Runs](https://github.com/prashant0312/ecommerce-automation/actions)
 
-## Engineering Practices
+---
 
-- Page Object Model for separation of concerns.
-- Reusable automation components and utility methods.
-- Environment variables for sensitive test configuration.
-- Git-based source control and change tracking.
-- Automated test execution and HTML reporting.
-- Failure screenshots for debugging.
-- CI execution with securely configured credentials.
+## Engineering Practices Demonstrated
+
+- Selenium WebDriver automation.
+- Page Object Model design pattern.
+- TestNG test execution and assertions.
+- Maven build and dependency management.
+- Reusable Java automation components.
+- JSON serialization and deserialization.
+- REST-based Gemini AI integration.
+- XML parsing and failure extraction.
+- AI-assisted root cause analysis.
+- Environment-based secret management.
+- Git and GitHub version control.
+- CI/CD pipeline integration.
+- Automated reporting and debugging.
 
 ## Future Enhancements
 
-- [ ] Add broader end-to-end coverage for login, cart, and checkout workflows.
-- [ ] Expand data-driven testing.
-- [ ] Integrate REST Assured for API automation.
+- [ ] Expand end-to-end checkout and payment test coverage.
+- [ ] Integrate REST Assured API automation.
 - [ ] Add cross-browser execution.
-- [ ] Explore AI-assisted test-case and script generation.
-- [ ] Add AI-assisted failure analysis and debugging suggestions.
-- [ ] Document the framework with an architecture diagram.
-- [ ] Record a project demonstration video.
+- [ ] Convert AI-generated test cases into executable Selenium tests.
+- [ ] Integrate AI failure analysis into the CI/CD pipeline.
+- [ ] Add data-driven testing.
+- [ ] Add architecture diagrams and project demonstration videos.
+
+---
 
 ## Author
 
 **Prashant Kale**
 
-QA Automation Engineer | Selenium WebDriver | Java | TestNG | Maven | API Testing
+QA Automation Engineer | SDET | Java | Selenium | TestNG | API Testing | Playwright | AI-Assisted Testing
 
 GitHub: [prashant0312](https://github.com/prashant0312)
 
+**Repository:** [AI-Powered E-Commerce Automation](https://github.com/prashant0312/ecommerce-automation)
+
 ---
 
-This project is intended for learning, demonstrating, and improving software test automation engineering practices.
+This repository demonstrates the integration of traditional test automation engineering with AI-assisted quality engineering workflows.
